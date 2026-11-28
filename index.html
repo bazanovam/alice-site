@@ -744,6 +744,46 @@
     }
 
     /* Pricing */
+    .pricing-main-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .pricing-main-tab {
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--navy);
+      background: var(--white);
+      color: var(--navy);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pricing-main-tab:hover {
+      background: var(--ice);
+    }
+
+    .pricing-main-tab.active {
+      background: var(--red);
+      color: var(--white);
+      border-color: var(--red);
+      box-shadow: 0 6px 16px rgba(211, 32, 50, 0.25);
+    }
+
+    .pricing-category {
+      display: none;
+    }
+
+    .pricing-category.active {
+      display: block;
+    }
+
     .pricing-tabs {
       display: flex;
       justify-content: center;
@@ -1306,42 +1346,52 @@
           </div>
         </div>
 
+        <!-- 3 Category Tabs -->
+        <div class="pricing-main-tabs" role="tablist" aria-label="Pricing category">
+          <button type="button" class="pricing-main-tab active" data-category="payg">Pay As You Go</button>
+          <button type="button" class="pricing-main-tab" data-category="sub">Subscriptions</button>
+          <button type="button" class="pricing-main-tab" data-category="pkg">Packages</button>
+        </div>
+
         <!-- 2. Pay As You Go -->
-        <div class="pricing-group">
-          <div class="pricing-group-head">
-            <h3>Pay As You Go (1 Session)</h3>
-            <span>Single-session casual rates · Book after your trial session</span>
-          </div>
-          <div class="payg-grid">
-            <div class="payg-card">
-              <span class="payg-dur">60 Min Session</span>
-              <div class="payg-price">$70 <span>/ session</span></div>
-              <span class="payg-note">Full 1-hour 1-on-1 PT</span>
+        <div class="pricing-category active" data-cat-panel="payg">
+          <div class="pricing-group" style="margin-top:0;">
+            <div class="pricing-group-head">
+              <h3>Pay As You Go (1 Session)</h3>
+              <span>Single-session casual rates · Book after your trial session</span>
             </div>
-            <div class="payg-card">
-              <span class="payg-dur">45 Min Session</span>
-              <div class="payg-price">$55 <span>/ session</span></div>
-              <span class="payg-note">Focused 45-min 1-on-1 PT</span>
-            </div>
-            <div class="payg-card">
-              <span class="payg-dur">30 Min Session</span>
-              <div class="payg-price">$45 <span>/ session</span></div>
-              <span class="payg-note">Express 30-min 1-on-1 PT</span>
-            </div>
-            <div class="payg-card">
-              <span class="payg-dur">Weekly Programming</span>
-              <div class="payg-price">$30 <span>/ week</span></div>
-              <span class="payg-note">Custom plan for your schedule</span>
+            <div class="payg-grid">
+              <div class="payg-card">
+                <span class="payg-dur">60 Min Session</span>
+                <div class="payg-price">$70 <span>/ session</span></div>
+                <span class="payg-note">Full 1-hour 1-on-1 PT</span>
+              </div>
+              <div class="payg-card">
+                <span class="payg-dur">45 Min Session</span>
+                <div class="payg-price">$55 <span>/ session</span></div>
+                <span class="payg-note">Focused 45-min 1-on-1 PT</span>
+              </div>
+              <div class="payg-card">
+                <span class="payg-dur">30 Min Session</span>
+                <div class="payg-price">$45 <span>/ session</span></div>
+                <span class="payg-note">Express 30-min 1-on-1 PT</span>
+              </div>
+              <div class="payg-card">
+                <span class="payg-dur">Weekly Programming</span>
+                <div class="payg-price">$30 <span>/ week</span></div>
+                <span class="payg-note">Custom plan for your schedule</span>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- 3. Subscriptions -->
-        <div class="pricing-group">
-          <div class="pricing-group-head">
-            <h3>Subscriptions (4-Week Plans)</h3>
-            <span>Best per-session rate for consistent weekly training</span>
-          </div>
+        <div class="pricing-category" data-cat-panel="sub">
+          <div class="pricing-group" style="margin-top:0;">
+            <div class="pricing-group-head">
+              <h3>Subscriptions (4-Week Plans)</h3>
+              <span>Best per-session rate for consistent weekly training</span>
+            </div>
 
           <div class="pricing-tabs" role="tablist" aria-label="Subscription session duration" data-group="sub">
             <button type="button" class="pricing-tab active" data-group="sub" data-duration="60">60 Min</button>
@@ -1415,13 +1465,15 @@
             </article>
           </div>
         </div>
+        </div>
 
         <!-- 4. Packages (5, 10, 15) -->
-        <div class="pricing-group">
-          <div class="pricing-group-head">
-            <h3>Flexible Packages (5, 10, 15 Sessions)</h3>
-            <span>No date commitments · Use anytime at your own pace</span>
-          </div>
+        <div class="pricing-category" data-cat-panel="pkg">
+          <div class="pricing-group" style="margin-top:0;">
+            <div class="pricing-group-head">
+              <h3>Flexible Packages (5, 10, 15 Sessions)</h3>
+              <span>No date commitments · Use anytime at your own pace</span>
+            </div>
 
           <div class="pricing-tabs" role="tablist" aria-label="Package session duration" data-group="pkg">
             <button type="button" class="pricing-tab active" data-group="pkg" data-duration="60">60 Min</button>
@@ -1522,6 +1574,7 @@
             </article>
           </div>
         </div>
+        </div>
 
         <p class="pricing-terms">
           Trial Session required before starting ongoing sessions · 24-hour notice for session rescheduling · 14 days written notice for subscription cancellation · Independent PT services at CityFitness Bush Inn.
@@ -1570,13 +1623,13 @@
               </div>
             </a>
 
-            <a class="contact-item" href="https://www.facebook.com/alice.pt.nz/" target="_blank" rel="noopener noreferrer">
+            <a class="contact-item" href="https://www.facebook.com/Lesia.Bazanova" target="_blank" rel="noopener noreferrer">
               <div class="contact-icon">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
               </div>
               <div>
                 <div class="contact-label">Facebook</div>
-                <div class="contact-value">@alice.pt.nz</div>
+                <div class="contact-value">Lesia.Bazanova</div>
               </div>
             </a>
 
@@ -1688,6 +1741,19 @@
             setTimeout(function () { copyBtn.textContent = 'Copy Message'; }, 2000);
           });
         }
+      });
+
+      var catTabs = document.querySelectorAll('.pricing-main-tab');
+      var catPanels = document.querySelectorAll('.pricing-category');
+      catTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var cat = tab.getAttribute('data-category');
+          catTabs.forEach(function (t) { t.classList.remove('active'); });
+          catPanels.forEach(function (p) {
+            p.classList.toggle('active', p.getAttribute('data-cat-panel') === cat);
+          });
+          tab.classList.add('active');
+        });
       });
 
       var tabs = document.querySelectorAll('.pricing-tab');
