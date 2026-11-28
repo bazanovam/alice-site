@@ -434,15 +434,95 @@
       color: var(--muted);
     }
 
+    /* About & Qualifications */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+    }
+
+    .spec-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .spec-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .spec-pill {
+      background: var(--ice);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .qual-card {
+      background: var(--ice);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .qual-card h3 {
+      font-size: 1rem;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .qual-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+    }
+
+    .qual-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .qual-dot {
+      flex-shrink: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+      margin-top: 6px;
+    }
+
     /* Approach Banner */
     .approach-box {
       background: var(--navy);
       color: var(--white);
       border-radius: 18px;
-      padding: 40px 36px;
+      padding: 30px 30px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 32px;
+      gap: 26px;
       align-items: center;
       box-shadow: var(--shadow);
     }
@@ -914,6 +994,7 @@
     /* Responsive */
     @media (max-width: 820px) {
       .hero-grid,
+      .about-grid,
       .approach-box,
       .contact-grid,
       .pricing-panel.active,
@@ -960,7 +1041,7 @@
         <span class="brand-sub">Personal Trainer · CityFitness Bush Inn</span>
       </a>
       <nav class="nav-links">
-        <a href="#training">Training</a>
+        <a href="#about">About</a>
         <a href="#approach">Approach</a>
         <a href="#pricing">Pricing</a>
         <a href="#contact" class="nav-cta">Book Session</a>
@@ -1008,47 +1089,41 @@
       </div>
     </section>
 
-    <!-- Training Focus -->
-    <section id="training">
+    <!-- About & Qualifications -->
+    <section id="about">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">How We Train</span>
-          <h2>Focused 1-on-1 Personal Training</h2>
-          <p>Structured, supportive coaching tailored to where you are starting from and where you want to go.</p>
+          <span class="section-tag">About Alice</span>
+          <h2>Helping Women Build Lasting Strength &amp; Confidence</h2>
         </div>
 
-        <div class="cards-grid">
-          <article class="card">
-            <div class="card-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M3 10v4"/><path d="M21 10v4"/><path d="M6 8v8"/><path d="M18 8v8"/><path d="M10 12h4"/></svg>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>
+              Hi, I'm Alice — a Personal Trainer passionate about helping women feel stronger, healthier, and more confident. Fitness isn't just about how you look, it's about how you feel, move, and live every day.
+            </p>
+            <div class="spec-label">Specialisations</div>
+            <div class="spec-pills">
+              <span class="spec-pill">Weight Loss &amp; Body Composition</span>
+              <span class="spec-pill">Muscle Building &amp; Toning</span>
+              <span class="spec-pill">Strength Training</span>
+              <span class="spec-pill">Glute Development</span>
+              <span class="spec-pill">Mobility &amp; Flexibility</span>
+              <span class="spec-pill">Stretching &amp; Movement</span>
+              <span class="spec-pill">Nutrition &amp; Healthy Habits</span>
             </div>
-            <h3>Strength &amp; Conditioning</h3>
-            <p>Build functional strength, muscle tone, and everyday energy with progressive, well-structured workouts.</p>
-          </article>
+          </div>
 
-          <article class="card">
-            <div class="card-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-6M6 20V10M18 20V4"/></svg>
-            </div>
-            <h3>Body Recomposition</h3>
-            <p>Sustainable training plans focused on fat loss, lean muscle development, and steady measurable progress.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-            </div>
-            <h3>Form &amp; Confidence</h3>
-            <p>Learn safe, effective lifting technique so you feel confident navigating the gym floor on your own.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-            </div>
-            <h3>Accountability &amp; Consistency</h3>
-            <p>Stay on track with scheduled sessions, clear check-ins, and support that keeps you moving forward.</p>
-          </article>
+          <aside class="qual-card">
+            <h3>Qualifications</h3>
+            <ul class="qual-list">
+              <li><span class="qual-dot"></span><span>NASM Personal Training Certification (Level 4)</span></li>
+              <li><span class="qual-dot"></span><span>Diploma in Fitness — Russian Fitness Academy</span></li>
+              <li><span class="qual-dot"></span><span>Diploma in Nutrition — Russian Nutrition School</span></li>
+              <li><span class="qual-dot"></span><span>Specialised Courses in Glute Training &amp; Workout Programming</span></li>
+              <li><span class="qual-dot"></span><span>First Aid Certificate</span></li>
+            </ul>
+          </aside>
         </div>
       </div>
     </section>
@@ -1058,27 +1133,27 @@
       <div class="container">
         <div class="approach-box">
           <div>
-            <h2>Let's build a <span>stronger you</span>, together.</h2>
+            <h2>Consistency over <span>perfection.</span></h2>
             <p>
-              Whether you're stepping into the gym for the first time or looking to break through a plateau, every session at CityFitness Bush Inn is planned around your goals and fitness level.
+              Whether you're new to the gym, returning after a break, or ready to level up, I'll help you find a supportive, personalised approach that fits your lifestyle and builds habits you can maintain for life.
             </p>
           </div>
           <ul class="check-list">
             <li>
               <span class="check-badge">✓</span>
-              <span>Personalised training tailored to your goals &amp; schedule</span>
+              <span>Personalised training built around your starting point &amp; goals</span>
             </li>
             <li>
               <span class="check-badge">✓</span>
-              <span>Hands-on technique coaching for safer, better results</span>
+              <span>Hands-on technique coaching for safer, stronger lifts</span>
             </li>
             <li>
               <span class="check-badge">✓</span>
-              <span>Supportive, motivating environment at CityFitness Bush Inn</span>
+              <span>Sustainable nutrition guidance &amp; lifelong healthy habits</span>
             </li>
             <li>
               <span class="check-badge">✓</span>
-              <span>Direct communication via phone, email, or Instagram</span>
+              <span>Ready to start? Let's take the first step together</span>
             </li>
           </ul>
         </div>
