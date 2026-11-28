@@ -352,7 +352,7 @@
 
     /* Sections */
     section {
-      padding: 64px 0;
+      padding: 42px 0;
     }
 
     .section-alt {
@@ -362,7 +362,7 @@
     .section-head {
       text-align: center;
       max-width: 640px;
-      margin: 0 auto 42px;
+      margin: 0 auto 26px;
     }
 
     .section-tag {
@@ -493,26 +493,26 @@
     /* Contact & Booking */
     .contact-grid {
       display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap: 28px;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
       align-items: stretch;
     }
 
     .contact-cards {
       display: grid;
       grid-template-rows: repeat(4, 1fr);
-      gap: 14px;
+      gap: 10px;
       height: 100%;
     }
 
     .contact-item {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 18px;
+      padding: 12px 14px;
       transition: border-color 0.2s ease, transform 0.15s ease;
     }
 
@@ -523,9 +523,9 @@
 
     .contact-icon {
       flex-shrink: 0;
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
       background: var(--navy);
       color: var(--white);
       display: flex;
@@ -553,43 +553,49 @@
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 28px 24px;
+      padding: 20px;
       box-shadow: var(--shadow);
     }
 
     .form-card h3 {
-      font-size: 1.2rem;
+      font-size: 1.12rem;
       color: var(--navy);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .form-card > p {
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       color: var(--muted);
-      margin-bottom: 18px;
+      margin-bottom: 12px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
 
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .form-group label {
       display: block;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--navy);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .form-group input,
     .form-group select,
     .form-group textarea {
       width: 100%;
-      padding: 11px 13px;
+      padding: 9px 11px;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 9px;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       color: var(--text);
       background: #fbfcfe;
       transition: border-color 0.2s ease;
@@ -856,7 +862,8 @@
       .hero-grid,
       .approach-box,
       .contact-grid,
-      .pricing-panel.active {
+      .pricing-panel.active,
+      .form-row {
         grid-template-columns: 1fr;
       }
 
@@ -1224,24 +1231,26 @@
             <h3>Request a Session</h3>
             <p>Fill this in to open a pre-filled email to Alice.</p>
 
-            <div class="form-group">
-              <label for="clientName">Your Name</label>
-              <input id="clientName" name="clientName" type="text" placeholder="e.g. Sarah" required />
-            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="clientName">Your Name</label>
+                <input id="clientName" name="clientName" type="text" placeholder="e.g. Sarah" required />
+              </div>
 
-            <div class="form-group">
-              <label for="clientGoal">Main Goal</label>
-              <select id="clientGoal" name="clientGoal">
-                <option value="Strength & Conditioning">Strength &amp; Conditioning</option>
-                <option value="Fat Loss / Body Recomposition">Fat Loss / Body Recomposition</option>
-                <option value="Gym Confidence & Technique">Gym Confidence &amp; Technique</option>
-                <option value="General Fitness">General Fitness</option>
-              </select>
+              <div class="form-group">
+                <label for="clientGoal">Main Goal</label>
+                <select id="clientGoal" name="clientGoal">
+                  <option value="Strength & Conditioning">Strength &amp; Conditioning</option>
+                  <option value="Fat Loss / Body Recomposition">Fat Loss / Body Recomposition</option>
+                  <option value="Gym Confidence & Technique">Gym Confidence &amp; Technique</option>
+                  <option value="General Fitness">General Fitness</option>
+                </select>
+              </div>
             </div>
 
             <div class="form-group">
               <label for="clientMessage">Preferred Days / Times or Message</label>
-              <textarea id="clientMessage" name="clientMessage" rows="3" placeholder="e.g. Weekday mornings around 7am, looking for 2 sessions a week."></textarea>
+              <textarea id="clientMessage" name="clientMessage" rows="2" placeholder="e.g. Weekday mornings around 7am, looking for 2 sessions a week."></textarea>
             </div>
 
             <button type="submit" class="btn btn-primary form-submit">Send Session Request</button>
