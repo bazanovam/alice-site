@@ -836,6 +836,59 @@
       color: var(--muted);
     }
 
+    .trial-bar {
+      background: var(--navy);
+      color: var(--white);
+      border: 2px solid var(--red);
+      border-radius: var(--radius);
+      padding: 18px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+
+    .trial-bar h3 {
+      font-size: 1.15rem;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+
+    .trial-bar p {
+      font-size: 0.88rem;
+      color: #d6e0ee;
+    }
+
+    .trial-tag {
+      display: inline-block;
+      background: var(--red);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .trial-price {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.7rem;
+      color: var(--white);
+    }
+
+    .trial-price span {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #b7c6db;
+    }
+
     .pricing-terms {
       text-align: center;
       font-size: 0.82rem;
@@ -1044,45 +1097,57 @@
           <p>Choose a session length that fits your schedule — save with 8-session or 12-session 4-week packages.</p>
         </div>
 
-        <div class="pricing-tabs" role="tablist" aria-label="Session duration">
-          <button type="button" class="pricing-tab active" data-duration="30">30 Min Sessions</button>
-          <button type="button" class="pricing-tab" data-duration="45">45 Min Sessions</button>
-          <button type="button" class="pricing-tab" data-duration="60">60 Min Sessions</button>
+        <div class="trial-bar">
+          <div>
+            <span class="trial-tag">First Session · Start Here</span>
+            <h3>Trial Session — 1 hr (60 min)</h3>
+            <p>Full 60-minute 1-on-1 intro session &amp; goal assessment at CityFitness Bush Inn.</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+            <div class="trial-price">$40 <span>/ 60 min</span></div>
+            <button type="button" class="btn btn-primary price-cta" data-plan="Trial Session — 1 hr / 60 min ($40)" style="width:auto; padding:10px 20px;">Book Trial Session</button>
+          </div>
         </div>
 
-        <!-- 30 Min -->
-        <div class="pricing-panel active" data-panel="30">
+        <div class="pricing-tabs" role="tablist" aria-label="Session duration">
+          <button type="button" class="pricing-tab active" data-duration="60">60 Min Sessions</button>
+          <button type="button" class="pricing-tab" data-duration="45">45 Min Sessions</button>
+          <button type="button" class="pricing-tab" data-duration="30">30 Min Sessions</button>
+        </div>
+
+        <!-- 60 Min -->
+        <div class="pricing-panel active" data-panel="60">
           <article class="price-card">
             <div>
               <span class="price-badge">Pay As You Go</span>
               <h3>Single PT Session</h3>
-              <p class="price-sub">30 minutes per session</p>
-              <div class="price-amount">$45 <span>/ session</span></div>
+              <p class="price-sub">60 minutes per session</p>
+              <div class="price-amount">$70 <span>/ session</span></div>
               <p class="price-meta">Flexible single-session booking</p>
             </div>
-            <button type="button" class="btn btn-navy price-cta" data-plan="30 min Single PT Session ($45)">Select &amp; Book</button>
+            <button type="button" class="btn btn-navy price-cta" data-plan="60 min Single PT Session ($70)">Select &amp; Book</button>
           </article>
 
           <article class="price-card">
             <div>
               <span class="price-badge">8 Sessions</span>
               <h3>Basic Package</h3>
-              <p class="price-sub">2 × 30 min sessions per week (4 weeks)</p>
-              <div class="price-amount">$86 <span>/ week × 4</span></div>
-              <p class="price-meta">$344 total · $43 per session</p>
+              <p class="price-sub">2 × 60 min sessions per week (4 weeks)</p>
+              <div class="price-amount">$65 <span>/ session</span></div>
+              <p class="price-meta">$130/week × 4 · $520 total</p>
             </div>
-            <button type="button" class="btn btn-navy price-cta" data-plan="30 min Basic Package — 8 sessions ($86/week × 4, $344 total)">Select &amp; Book</button>
+            <button type="button" class="btn btn-navy price-cta" data-plan="60 min Basic Package — 8 sessions ($65/session · $130/week × 4 · $520 total)">Select &amp; Book</button>
           </article>
 
           <article class="price-card featured">
             <div>
               <span class="price-badge">Best Value · 12 Sessions</span>
               <h3>Premium Package</h3>
-              <p class="price-sub">3 × 30 min sessions per week (4 weeks)</p>
-              <div class="price-amount">$124.50 <span>/ week × 4</span></div>
-              <p class="price-meta">$498 total · $41.50 per session</p>
+              <p class="price-sub">3 × 60 min sessions per week (4 weeks)</p>
+              <div class="price-amount">$60 <span>/ session</span></div>
+              <p class="price-meta">$180/week × 4 · $720 total</p>
             </div>
-            <button type="button" class="btn btn-primary price-cta" data-plan="30 min Premium Package — 12 sessions ($124.50/week × 4, $498 total)">Select &amp; Book</button>
+            <button type="button" class="btn btn-primary price-cta" data-plan="60 min Premium Package — 12 sessions ($60/session · $180/week × 4 · $720 total)">Select &amp; Book</button>
           </article>
         </div>
 
@@ -1104,10 +1169,10 @@
               <span class="price-badge">8 Sessions</span>
               <h3>Basic Package</h3>
               <p class="price-sub">2 × 45 min sessions per week (4 weeks)</p>
-              <div class="price-amount">$105 <span>/ week × 4</span></div>
-              <p class="price-meta">$420 total · $52.50 per session</p>
+              <div class="price-amount">$52.50 <span>/ session</span></div>
+              <p class="price-meta">$105/week × 4 · $420 total</p>
             </div>
-            <button type="button" class="btn btn-navy price-cta" data-plan="45 min Basic Package — 8 sessions ($105/week × 4, $420 total)">Select &amp; Book</button>
+            <button type="button" class="btn btn-navy price-cta" data-plan="45 min Basic Package — 8 sessions ($52.50/session · $105/week × 4 · $420 total)">Select &amp; Book</button>
           </article>
 
           <article class="price-card featured">
@@ -1115,46 +1180,46 @@
               <span class="price-badge">Best Value · 12 Sessions</span>
               <h3>Premium Package</h3>
               <p class="price-sub">3 × 45 min sessions per week (4 weeks)</p>
-              <div class="price-amount">$150 <span>/ week × 4</span></div>
-              <p class="price-meta">$600 total · $50 per session</p>
+              <div class="price-amount">$50 <span>/ session</span></div>
+              <p class="price-meta">$150/week × 4 · $600 total</p>
             </div>
-            <button type="button" class="btn btn-primary price-cta" data-plan="45 min Premium Package — 12 sessions ($150/week × 4, $600 total)">Select &amp; Book</button>
+            <button type="button" class="btn btn-primary price-cta" data-plan="45 min Premium Package — 12 sessions ($50/session · $150/week × 4 · $600 total)">Select &amp; Book</button>
           </article>
         </div>
 
-        <!-- 60 Min -->
-        <div class="pricing-panel" data-panel="60">
+        <!-- 30 Min -->
+        <div class="pricing-panel" data-panel="30">
           <article class="price-card">
             <div>
               <span class="price-badge">Pay As You Go</span>
               <h3>Single PT Session</h3>
-              <p class="price-sub">60 minutes per session</p>
-              <div class="price-amount">$70 <span>/ session</span></div>
+              <p class="price-sub">30 minutes per session</p>
+              <div class="price-amount">$45 <span>/ session</span></div>
               <p class="price-meta">Flexible single-session booking</p>
             </div>
-            <button type="button" class="btn btn-navy price-cta" data-plan="60 min Single PT Session ($70)">Select &amp; Book</button>
+            <button type="button" class="btn btn-navy price-cta" data-plan="30 min Single PT Session ($45)">Select &amp; Book</button>
           </article>
 
           <article class="price-card">
             <div>
               <span class="price-badge">8 Sessions</span>
               <h3>Basic Package</h3>
-              <p class="price-sub">2 × 60 min sessions per week (4 weeks)</p>
-              <div class="price-amount">$130 <span>/ week × 4</span></div>
-              <p class="price-meta">$520 total · $65 per session</p>
+              <p class="price-sub">2 × 30 min sessions per week (4 weeks)</p>
+              <div class="price-amount">$43 <span>/ session</span></div>
+              <p class="price-meta">$86/week × 4 · $344 total</p>
             </div>
-            <button type="button" class="btn btn-navy price-cta" data-plan="60 min Basic Package — 8 sessions ($130/week × 4, $520 total)">Select &amp; Book</button>
+            <button type="button" class="btn btn-navy price-cta" data-plan="30 min Basic Package — 8 sessions ($43/session · $86/week × 4 · $344 total)">Select &amp; Book</button>
           </article>
 
           <article class="price-card featured">
             <div>
               <span class="price-badge">Best Value · 12 Sessions</span>
               <h3>Premium Package</h3>
-              <p class="price-sub">3 × 60 min sessions per week (4 weeks)</p>
-              <div class="price-amount">$180 <span>/ week × 4</span></div>
-              <p class="price-meta">$720 total · $60 per session</p>
+              <p class="price-sub">3 × 30 min sessions per week (4 weeks)</p>
+              <div class="price-amount">$41.50 <span>/ session</span></div>
+              <p class="price-meta">$124.50/week × 4 · $498 total</p>
             </div>
-            <button type="button" class="btn btn-primary price-cta" data-plan="60 min Premium Package — 12 sessions ($180/week × 4, $720 total)">Select &amp; Book</button>
+            <button type="button" class="btn btn-primary price-cta" data-plan="30 min Premium Package — 12 sessions ($41.50/session · $124.50/week × 4 · $498 total)">Select &amp; Book</button>
           </article>
         </div>
 
