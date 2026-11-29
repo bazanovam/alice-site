@@ -884,23 +884,25 @@
       background: var(--ice);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .payg-info {
       display: flex;
       flex-direction: column;
       gap: 4px;
-    }
-
-    .payg-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      min-width: 0;
     }
 
     .medal-badge {
       flex-shrink: 0;
-      width: 24px;
-      height: 24px;
+      width: 50px;
+      height: 50px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1465,44 +1467,59 @@
             </div>
             <div class="payg-grid">
               <div class="payg-card">
-                <div class="payg-head">
+                <div class="payg-info">
                   <span class="payg-dur">60 Min Session</span>
-                  <span class="medal-badge" title="Gold Tier" aria-label="Gold Tier">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M8 2h8l-2 6h-4L8 2z" fill="#d32032"/><circle cx="12" cy="14" r="7" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/><circle cx="12" cy="14" r="4" fill="#fde68a"/></svg>
-                  </span>
+                  <div class="payg-price">$70 <span>/ session</span></div>
+                  <span class="payg-note">Full 1-hour 1-on-1 PT</span>
                 </div>
-                <div class="payg-price">$70 <span>/ session</span></div>
-                <span class="payg-note">Full 1-hour 1-on-1 PT</span>
+                <span class="medal-badge" title="Gold Tier" aria-label="Gold Tier">
+                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <path d="M16 6h16l-4 11h-8L16 6z" fill="#d32032" opacity="0.9"/>
+                    <circle cx="24" cy="29" r="14" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.2"/>
+                    <circle cx="24" cy="29" r="9.5" stroke="#fbbf24" stroke-width="1.5"/>
+                    <path d="M24 23l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5L24 23z" fill="#f59e0b"/>
+                  </svg>
+                </span>
               </div>
               <div class="payg-card">
-                <div class="payg-head">
+                <div class="payg-info">
                   <span class="payg-dur">45 Min Session</span>
-                  <span class="medal-badge" title="Silver Tier" aria-label="Silver Tier">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M8 2h8l-2 6h-4L8 2z" fill="#0e223d"/><circle cx="12" cy="14" r="7" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/><circle cx="12" cy="14" r="4" fill="#f1f5f9"/></svg>
-                  </span>
+                  <div class="payg-price">$60 <span>/ session</span></div>
+                  <span class="payg-note">Focused 45-min 1-on-1 PT</span>
                 </div>
-                <div class="payg-price">$60 <span>/ session</span></div>
-                <span class="payg-note">Focused 45-min 1-on-1 PT</span>
+                <span class="medal-badge" title="Silver Tier" aria-label="Silver Tier">
+                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <path d="M16 6h16l-4 11h-8L16 6z" fill="#0e223d" opacity="0.85"/>
+                    <circle cx="24" cy="29" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.2"/>
+                    <circle cx="24" cy="29" r="9.5" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <path d="M24 23l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5L24 23z" fill="#94a3b8"/>
+                  </svg>
+                </span>
               </div>
               <div class="payg-card">
-                <div class="payg-head">
+                <div class="payg-info">
                   <span class="payg-dur">30 Min Session</span>
-                  <span class="medal-badge" title="Bronze Tier" aria-label="Bronze Tier">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M8 2h8l-2 6h-4L8 2z" fill="#0e223d"/><circle cx="12" cy="14" r="7" fill="#d97706" stroke="#92400e" stroke-width="1.5"/><circle cx="12" cy="14" r="4" fill="#fcd34d" opacity="0.6"/></svg>
-                  </span>
+                  <div class="payg-price">$45 <span>/ session</span></div>
+                  <span class="payg-note">Express 30-min 1-on-1 PT</span>
                 </div>
-                <div class="payg-price">$45 <span>/ session</span></div>
-                <span class="payg-note">Express 30-min 1-on-1 PT</span>
+                <span class="medal-badge" title="Bronze Tier" aria-label="Bronze Tier">
+                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <path d="M16 6h16l-4 11h-8L16 6z" fill="#0e223d" opacity="0.85"/>
+                    <circle cx="24" cy="29" r="14" fill="#ffedd5" stroke="#d97706" stroke-width="2.2"/>
+                    <circle cx="24" cy="29" r="9.5" stroke="#fb923c" stroke-width="1.5"/>
+                    <path d="M24 23l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5L24 23z" fill="#d97706"/>
+                  </svg>
+                </span>
               </div>
               <div class="payg-card">
-                <div class="payg-head">
+                <div class="payg-info">
                   <span class="payg-dur">Weekly Programming</span>
-                  <span class="medal-badge" title="Custom Plan" aria-label="Custom Plan">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0e223d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/></svg>
-                  </span>
+                  <div class="payg-price">$30 <span>/ week</span></div>
+                  <span class="payg-note">Custom plan for your schedule</span>
                 </div>
-                <div class="payg-price">$30 <span>/ week</span></div>
-                <span class="payg-note">Custom plan for your schedule</span>
+                <span class="medal-badge" title="Custom Plan" aria-label="Custom Plan">
+                  <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#0e223d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1" fill="#e2e8f0"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" fill="#ffffff"/><path d="M9 12h6M9 16h4"/></svg>
+                </span>
               </div>
             </div>
           </div>
@@ -1517,44 +1534,64 @@
             </div>
             <div class="payg-grid">
               <div class="payg-card">
-                <div class="payg-head">
+                <div class="payg-info">
                   <span class="payg-dur">60 Min × 3 / week</span>
-                  <span class="medal-badge" title="Gold Tier" aria-label="Gold Tier">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M8 2h8l-2 6h-4L8 2z" fill="#d32032"/><circle cx="12" cy="14" r="7" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/><circle cx="12" cy="14" r="4" fill="#fde68a"/></svg>
-                  </span>
+                  <div class="payg-price">$60 <span>/ session</span></div>
+                  <span class="payg-note">$180 weekly</span>
                 </div>
-                <div class="payg-price">$60 <span>/ session</span></div>
-                <span class="payg-note">$180 weekly</span>
+                <span class="medal-badge" title="Gold Tier" aria-label="Gold Tier">
+                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <path d="M16 6h16l-4 11h-8L16 6z" fill="#d32032" opacity="0.9"/>
+                    <circle cx="24" cy="29" r="14" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.2"/>
+                    <circle cx="24" cy="29" r="9.5" stroke="#fbbf24" stroke-width="1.5"/>
+                    <path d="M24 23l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5L24 23z" fill="#f59e0b"/>
+                  </svg>
+                </span>
               </div>
               <div class="payg-card">
-                <div class="payg-head">
+                <div class="payg-info">
                   <span class="payg-dur">60 Min × 2 / week</span>
-                  <span class="medal-badge" title="Silver Tier" aria-label="Silver Tier">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M8 2h8l-2 6h-4L8 2z" fill="#0e223d"/><circle cx="12" cy="14" r="7" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/><circle cx="12" cy="14" r="4" fill="#f1f5f9"/></svg>
-                  </span>
+                  <div class="payg-price">$65 <span>/ session</span></div>
+                  <span class="payg-note">$130 weekly</span>
                 </div>
-                <div class="payg-price">$65 <span>/ session</span></div>
-                <span class="payg-note">$130 weekly</span>
+                <span class="medal-badge" title="Silver Tier" aria-label="Silver Tier">
+                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <path d="M16 6h16l-4 11h-8L16 6z" fill="#0e223d" opacity="0.85"/>
+                    <circle cx="24" cy="29" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.2"/>
+                    <circle cx="24" cy="29" r="9.5" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <path d="M24 23l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5L24 23z" fill="#94a3b8"/>
+                  </svg>
+                </span>
               </div>
               <div class="payg-card">
-                <div class="payg-head">
+                <div class="payg-info">
                   <span class="payg-dur">45 Min × 3 / week</span>
-                  <span class="medal-badge" title="Bronze Tier" aria-label="Bronze Tier">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M8 2h8l-2 6h-4L8 2z" fill="#0e223d"/><circle cx="12" cy="14" r="7" fill="#d97706" stroke="#92400e" stroke-width="1.5"/><circle cx="12" cy="14" r="4" fill="#fcd34d" opacity="0.6"/></svg>
-                  </span>
+                  <div class="payg-price">$55 <span>/ session</span></div>
+                  <span class="payg-note">$165 weekly</span>
                 </div>
-                <div class="payg-price">$55 <span>/ session</span></div>
-                <span class="payg-note">$165 weekly</span>
+                <span class="medal-badge" title="Bronze Tier" aria-label="Bronze Tier">
+                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <path d="M16 6h16l-4 11h-8L16 6z" fill="#0e223d" opacity="0.85"/>
+                    <circle cx="24" cy="29" r="14" fill="#ffedd5" stroke="#d97706" stroke-width="2.2"/>
+                    <circle cx="24" cy="29" r="9.5" stroke="#fb923c" stroke-width="1.5"/>
+                    <path d="M24 23l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5L24 23z" fill="#d97706"/>
+                  </svg>
+                </span>
               </div>
               <div class="payg-card">
-                <div class="payg-head">
+                <div class="payg-info">
                   <span class="payg-dur">45 Min × 2 / week</span>
-                  <span class="medal-badge" title="Bronze Tier" aria-label="Bronze Tier">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M8 2h8l-2 6h-4L8 2z" fill="#0e223d"/><circle cx="12" cy="14" r="7" fill="#d97706" stroke="#92400e" stroke-width="1.5"/><circle cx="12" cy="14" r="4" fill="#fcd34d" opacity="0.6"/></svg>
-                  </span>
+                  <div class="payg-price">$57.50 <span>/ session</span></div>
+                  <span class="payg-note">$115 weekly</span>
                 </div>
-                <div class="payg-price">$57.50 <span>/ session</span></div>
-                <span class="payg-note">$115 weekly</span>
+                <span class="medal-badge" title="Bronze Tier" aria-label="Bronze Tier">
+                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <path d="M16 6h16l-4 11h-8L16 6z" fill="#0e223d" opacity="0.85"/>
+                    <circle cx="24" cy="29" r="14" fill="#ffedd5" stroke="#d97706" stroke-width="2.2"/>
+                    <circle cx="24" cy="29" r="9.5" stroke="#fb923c" stroke-width="1.5"/>
+                    <path d="M24 23l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5L24 23z" fill="#d97706"/>
+                  </svg>
+                </span>
               </div>
             </div>
           </div>
@@ -1569,34 +1606,49 @@
             </div>
             <div class="payg-grid pkg-grid-3">
               <div class="payg-card">
-                <div class="payg-head">
+                <div class="payg-info">
                   <span class="payg-dur">60 Min × 12 Sessions</span>
-                  <span class="medal-badge" title="Gold Tier" aria-label="Gold Tier">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M8 2h8l-2 6h-4L8 2z" fill="#d32032"/><circle cx="12" cy="14" r="7" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/><circle cx="12" cy="14" r="4" fill="#fde68a"/></svg>
-                  </span>
+                  <div class="payg-price">$60 <span>/ session</span></div>
+                  <span class="payg-note">$720 total · Use anytime</span>
                 </div>
-                <div class="payg-price">$60 <span>/ session</span></div>
-                <span class="payg-note">$720 total · Use anytime</span>
+                <span class="medal-badge" title="Gold Tier" aria-label="Gold Tier">
+                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <path d="M16 6h16l-4 11h-8L16 6z" fill="#d32032" opacity="0.9"/>
+                    <circle cx="24" cy="29" r="14" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.2"/>
+                    <circle cx="24" cy="29" r="9.5" stroke="#fbbf24" stroke-width="1.5"/>
+                    <path d="M24 23l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5L24 23z" fill="#f59e0b"/>
+                  </svg>
+                </span>
               </div>
               <div class="payg-card">
-                <div class="payg-head">
+                <div class="payg-info">
                   <span class="payg-dur">60 Min × 8 Sessions</span>
-                  <span class="medal-badge" title="Silver Tier" aria-label="Silver Tier">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M8 2h8l-2 6h-4L8 2z" fill="#0e223d"/><circle cx="12" cy="14" r="7" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/><circle cx="12" cy="14" r="4" fill="#f1f5f9"/></svg>
-                  </span>
+                  <div class="payg-price">$65 <span>/ session</span></div>
+                  <span class="payg-note">$520 total · Use anytime</span>
                 </div>
-                <div class="payg-price">$65 <span>/ session</span></div>
-                <span class="payg-note">$520 total · Use anytime</span>
+                <span class="medal-badge" title="Silver Tier" aria-label="Silver Tier">
+                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <path d="M16 6h16l-4 11h-8L16 6z" fill="#0e223d" opacity="0.85"/>
+                    <circle cx="24" cy="29" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.2"/>
+                    <circle cx="24" cy="29" r="9.5" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <path d="M24 23l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5L24 23z" fill="#94a3b8"/>
+                  </svg>
+                </span>
               </div>
               <div class="payg-card">
-                <div class="payg-head">
+                <div class="payg-info">
                   <span class="payg-dur">60 Min × 4 Sessions</span>
-                  <span class="medal-badge" title="Bronze Tier" aria-label="Bronze Tier">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M8 2h8l-2 6h-4L8 2z" fill="#0e223d"/><circle cx="12" cy="14" r="7" fill="#d97706" stroke="#92400e" stroke-width="1.5"/><circle cx="12" cy="14" r="4" fill="#fcd34d" opacity="0.6"/></svg>
-                  </span>
+                  <div class="payg-price">$67 <span>/ session</span></div>
+                  <span class="payg-note">$268 total · Use anytime</span>
                 </div>
-                <div class="payg-price">$67 <span>/ session</span></div>
-                <span class="payg-note">$268 total · Use anytime</span>
+                <span class="medal-badge" title="Bronze Tier" aria-label="Bronze Tier">
+                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <path d="M16 6h16l-4 11h-8L16 6z" fill="#0e223d" opacity="0.85"/>
+                    <circle cx="24" cy="29" r="14" fill="#ffedd5" stroke="#d97706" stroke-width="2.2"/>
+                    <circle cx="24" cy="29" r="9.5" stroke="#fb923c" stroke-width="1.5"/>
+                    <path d="M24 23l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5L24 23z" fill="#d97706"/>
+                  </svg>
+                </span>
               </div>
             </div>
           </div>
