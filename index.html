@@ -1705,12 +1705,9 @@ I'd like to book a trial session</textarea>
       });
 
       var planButtons = document.querySelectorAll('.price-cta[data-plan]');
-      var msgField = document.getElementById('clientMessage');
       var contactSection = document.getElementById('contact');
       planButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var plan = btn.getAttribute('data-plan');
-          msgField.value = 'Interested in: ' + plan + '\nPreferred days/times: ';
           contactSection.scrollIntoView({ behavior: 'smooth' });
           document.getElementById('clientName').focus({ preventScroll: true });
         });
