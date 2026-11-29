@@ -1567,8 +1567,8 @@
 
             <div class="form-row">
               <div class="form-group">
-                <label for="clientEmail">Email <span style="font-weight:400; color:var(--muted);">(optional)</span></label>
-                <input id="clientEmail" name="email" type="email" placeholder="e.g. sarah@email.com" />
+                <label for="clientEmail">Email</label>
+                <input id="clientEmail" name="email" type="email" placeholder="e.g. sarah@email.com" required />
               </div>
 
               <div class="form-group">
@@ -1626,7 +1626,7 @@ I'd like to book a trial session</textarea>
             subject: 'New PT Session Request — ' + name,
             from_name: name,
             name: name,
-            email: email || 'Not provided',
+            email: email,
             phone: phone || 'Not provided',
             preferred_contact: channel,
             message: msg || 'No additional message'
