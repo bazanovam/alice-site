@@ -87,7 +87,6 @@
     .brand-name {
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
-      font-style: italic;
       font-size: 1.15rem;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -198,7 +197,6 @@
     .hero h1 {
       font-size: clamp(2.2rem, 5vw, 3.4rem);
       font-weight: 800;
-      font-style: italic;
       text-transform: uppercase;
       letter-spacing: 0.02em;
       margin-bottom: 10px;
@@ -208,7 +206,6 @@
       font-family: 'Montserrat', sans-serif;
       font-size: 1.05rem;
       font-weight: 700;
-      font-style: italic;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--red);
@@ -219,7 +216,6 @@
       font-family: 'Montserrat', sans-serif;
       font-size: clamp(1.25rem, 2.5vw, 1.65rem);
       font-weight: 800;
-      font-style: italic;
       text-transform: uppercase;
       margin-bottom: 8px;
     }
@@ -331,7 +327,6 @@
     .avatar-initials {
       font-size: 3.2rem;
       font-weight: 800;
-      font-style: italic;
       letter-spacing: 0.04em;
     }
 
@@ -530,7 +525,6 @@
     .approach-box h2 {
       font-size: clamp(1.5rem, 2.8vw, 2rem);
       font-weight: 800;
-      font-style: italic;
       text-transform: uppercase;
       margin-bottom: 12px;
     }
@@ -1339,7 +1333,7 @@
     <section id="about">
       <div class="container">
         <div class="section-head" style="margin-bottom:18px;">
-          <span class="section-tag">About Alice</span>
+          <span class="section-tag">About Me</span>
         </div>
 
         <div class="about-grid">
@@ -1411,7 +1405,7 @@
         <div class="section-head" style="max-width:100%;">
           <span class="section-tag">Rates &amp; Packages</span>
           <h2>Personal Training Pricing</h2>
-          <p>Start with a 60-minute Trial Session first, then choose Pay As You Go, a weekly Subscription, or a Flexible Package.</p>
+          <p>Start with a 60-minute Trial Session first, then choose Casual, a weekly Subscription, or a Flexible Package.</p>
         </div>
 
         <!-- 1. Trial Session (Only bookable option) -->
@@ -1429,7 +1423,7 @@
 
         <!-- 3 Category Tabs + Download -->
         <div class="pricing-main-tabs" role="tablist" aria-label="Pricing category">
-          <button type="button" class="pricing-main-tab active" data-category="payg">Pay As You Go</button>
+          <button type="button" class="pricing-main-tab active" data-category="payg">Casual</button>
           <button type="button" class="pricing-main-tab" data-category="sub">Subscriptions</button>
           <button type="button" class="pricing-main-tab" data-category="pkg">Packages</button>
           <button type="button" id="downloadPricesBtn" class="pricing-download-btn" title="Download price list as PDF">
@@ -1438,11 +1432,11 @@
           </button>
         </div>
 
-        <!-- 2. Pay As You Go -->
+        <!-- 2. Casual -->
         <div class="pricing-category active" data-cat-panel="payg">
           <div class="pricing-group" style="margin-top:0;">
             <div class="pricing-group-head">
-              <h3>Pay As You Go (1 Session)</h3>
+              <h3>Casual (1 Session)</h3>
               <span>Single-session casual rates · Book after your trial session</span>
             </div>
             <div class="payg-grid">
@@ -1598,8 +1592,7 @@
           </div>
 
           <form class="form-card" id="bookingForm">
-            <h3>Request a Session</h3>
-            <p>Send a quick request directly to Alice — no email app needed.</p>
+            <h3 style="margin-bottom:12px;">Request a Session</h3>
 
             <div class="form-row">
               <div class="form-group">
@@ -1781,7 +1774,7 @@ I'd like to book a trial session</textarea>
         addRow('Trial Session - 60 minutes', '$30 / 60 min (1-on-1 intro & goal assessment)');
         y -= 10;
 
-        addHeading('PAY AS YOU GO (1 Session)');
+        addHeading('CASUAL (1 Session)');
         addRow('60 Min Session', '$70 / session');
         addRow('45 Min Session', '$60 / session');
         addRow('30 Min Session', '$45 / session');
