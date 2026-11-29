@@ -1557,12 +1557,13 @@
               </div>
 
               <div class="form-group">
-                <label for="clientGoal">Main Goal</label>
-                <select id="clientGoal" name="goal">
-                  <option value="Strength & Conditioning">Strength &amp; Conditioning</option>
-                  <option value="Fat Loss / Body Recomposition">Fat Loss / Body Recomposition</option>
-                  <option value="Gym Confidence & Technique">Gym Confidence &amp; Technique</option>
-                  <option value="General Fitness">General Fitness</option>
+                <label for="clientChannel">Preferred Contact</label>
+                <select id="clientChannel" name="preferred_contact">
+                  <option value="Phone / Text">Phone / Text</option>
+                  <option value="Email">Email</option>
+                  <option value="Instagram">Instagram</option>
+                  <option value="Facebook">Facebook</option>
+                  <option value="WhatsApp">WhatsApp</option>
                 </select>
               </div>
             </div>
@@ -1607,7 +1608,7 @@
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var name = document.getElementById('clientName').value.trim();
-        var goal = document.getElementById('clientGoal').value;
+        var channel = document.getElementById('clientChannel').value;
         var email = document.getElementById('clientEmail').value.trim();
         var phone = document.getElementById('clientPhone').value.trim();
         var msg = document.getElementById('clientMessage').value.trim();
@@ -1629,7 +1630,7 @@
             name: name,
             email: email || 'Not provided',
             phone: phone || 'Not provided',
-            goal: goal,
+            preferred_contact: channel,
             message: msg || 'No additional message'
           })
         })
