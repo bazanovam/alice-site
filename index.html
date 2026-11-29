@@ -1220,6 +1220,20 @@
       .nav-links a:not(.nav-cta) {
         display: none;
       }
+
+      .cta-extra {
+        display: none;
+      }
+
+      .topbar-inner {
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+
+      .nav-cta {
+        padding: 8px 16px;
+        white-space: nowrap;
+      }
     }
 
     @media (max-width: 480px) {
@@ -1236,13 +1250,13 @@
     <div class="container topbar-inner">
       <a href="#top" class="brand">
         <span class="brand-name">Alice Bazanova</span>
-        <span class="brand-sub">Personal Trainer · CityFitness Bush Inn</span>
+        <span class="brand-sub">Personal Trainer</span>
       </a>
       <nav class="nav-links">
         <a href="#about">About</a>
         <a href="#approach">Approach</a>
         <a href="#pricing">Pricing</a>
-        <a href="#contact" class="nav-cta">Book Session</a>
+        <a href="#contact" class="nav-cta">Book<span class="cta-extra"> Session</span></a>
       </nav>
     </div>
   </header>
