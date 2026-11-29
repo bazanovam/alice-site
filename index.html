@@ -860,6 +860,10 @@
       gap: 12px;
     }
 
+    .payg-grid.pkg-grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
     .payg-card {
       background: var(--ice);
       border: 1px solid var(--border);
@@ -1124,6 +1128,10 @@
 
       .payg-grid {
         grid-template-columns: repeat(2, 1fr);
+      }
+
+      .payg-grid.pkg-grid-3 {
+        grid-template-columns: 1fr;
       }
 
       .hero {
@@ -1417,113 +1425,31 @@
           </div>
         </div>
 
-        <!-- 4. Packages (5, 10, 15) -->
+        <!-- 4. Packages -->
         <div class="pricing-category" data-cat-panel="pkg">
           <div class="pricing-group" style="margin-top:0;">
             <div class="pricing-group-head">
-              <h3>Flexible Packages (5, 10, 15 Sessions)</h3>
+              <h3>Flexible Packages</h3>
               <span>No date commitments · Use anytime at your own pace</span>
             </div>
-
-          <div class="pricing-tabs" role="tablist" aria-label="Package session duration" data-group="pkg">
-            <button type="button" class="pricing-tab active" data-group="pkg" data-duration="60">60 Min</button>
-            <button type="button" class="pricing-tab" data-group="pkg" data-duration="45">45 Min</button>
-            <button type="button" class="pricing-tab" data-group="pkg" data-duration="30">30 Min</button>
+            <div class="payg-grid pkg-grid-3">
+              <div class="payg-card">
+                <span class="payg-dur">60 Min × 12 Sessions</span>
+                <div class="payg-price">$60 <span>/ session</span></div>
+                <span class="payg-note">$720 total · Use anytime</span>
+              </div>
+              <div class="payg-card">
+                <span class="payg-dur">60 Min × 8 Sessions</span>
+                <div class="payg-price">$65 <span>/ session</span></div>
+                <span class="payg-note">$520 total · Use anytime</span>
+              </div>
+              <div class="payg-card">
+                <span class="payg-dur">60 Min × 4 Sessions</span>
+                <div class="payg-price">$67 <span>/ session</span></div>
+                <span class="payg-note">$268 total · Use anytime</span>
+              </div>
+            </div>
           </div>
-
-          <!-- Pkg 60 -->
-          <div class="pricing-panel pkg-panel active" data-group="pkg" data-panel="60">
-            <article class="price-card">
-              <div>
-                <span class="price-badge">5 Sessions · No Expiry</span>
-                <h3>5-Session Pack</h3>
-                <p class="price-sub">60 min sessions · use anytime</p>
-                <div class="price-amount">$67 <span>/ session</span></div>
-                <p class="price-meta" style="margin-bottom:0;">$335 total · Save $15</p>
-              </div>
-            </article>
-            <article class="price-card">
-              <div>
-                <span class="price-badge">10 Sessions · No Expiry</span>
-                <h3>10-Session Pack</h3>
-                <p class="price-sub">60 min sessions · use anytime</p>
-                <div class="price-amount">$64 <span>/ session</span></div>
-                <p class="price-meta" style="margin-bottom:0;">$640 total · Save $60</p>
-              </div>
-            </article>
-            <article class="price-card featured">
-              <div>
-                <span class="price-badge">Best Pack Value · 15 Sessions</span>
-                <h3>15-Session Pack</h3>
-                <p class="price-sub">60 min sessions · use anytime</p>
-                <div class="price-amount">$61 <span>/ session</span></div>
-                <p class="price-meta" style="margin-bottom:0;">$915 total · Save $135</p>
-              </div>
-            </article>
-          </div>
-
-          <!-- Pkg 45 -->
-          <div class="pricing-panel pkg-panel" data-group="pkg" data-panel="45">
-            <article class="price-card">
-              <div>
-                <span class="price-badge">5 Sessions · No Expiry</span>
-                <h3>5-Session Pack</h3>
-                <p class="price-sub">45 min sessions · use anytime</p>
-                <div class="price-amount">$53 <span>/ session</span></div>
-                <p class="price-meta" style="margin-bottom:0;">$265 total · Save $10</p>
-              </div>
-            </article>
-            <article class="price-card">
-              <div>
-                <span class="price-badge">10 Sessions · No Expiry</span>
-                <h3>10-Session Pack</h3>
-                <p class="price-sub">45 min sessions · use anytime</p>
-                <div class="price-amount">$51 <span>/ session</span></div>
-                <p class="price-meta" style="margin-bottom:0;">$510 total · Save $40</p>
-              </div>
-            </article>
-            <article class="price-card featured">
-              <div>
-                <span class="price-badge">Best Pack Value · 15 Sessions</span>
-                <h3>15-Session Pack</h3>
-                <p class="price-sub">45 min sessions · use anytime</p>
-                <div class="price-amount">$49 <span>/ session</span></div>
-                <p class="price-meta" style="margin-bottom:0;">$735 total · Save $90</p>
-              </div>
-            </article>
-          </div>
-
-          <!-- Pkg 30 -->
-          <div class="pricing-panel pkg-panel" data-group="pkg" data-panel="30">
-            <article class="price-card">
-              <div>
-                <span class="price-badge">5 Sessions · No Expiry</span>
-                <h3>5-Session Pack</h3>
-                <p class="price-sub">30 min sessions · use anytime</p>
-                <div class="price-amount">$43 <span>/ session</span></div>
-                <p class="price-meta" style="margin-bottom:0;">$215 total · Save $10</p>
-              </div>
-            </article>
-            <article class="price-card">
-              <div>
-                <span class="price-badge">10 Sessions · No Expiry</span>
-                <h3>10-Session Pack</h3>
-                <p class="price-sub">30 min sessions · use anytime</p>
-                <div class="price-amount">$41 <span>/ session</span></div>
-                <p class="price-meta" style="margin-bottom:0;">$410 total · Save $40</p>
-              </div>
-            </article>
-            <article class="price-card featured">
-              <div>
-                <span class="price-badge">Best Pack Value · 15 Sessions</span>
-                <h3>15-Session Pack</h3>
-                <p class="price-sub">30 min sessions · use anytime</p>
-                <div class="price-amount">$39 <span>/ session</span></div>
-                <p class="price-meta" style="margin-bottom:0;">$585 total · Save $90</p>
-              </div>
-            </article>
-          </div>
-        </div>
         </div>
 
         <p class="pricing-terms">
