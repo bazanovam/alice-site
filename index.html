@@ -1548,17 +1548,17 @@
 
           <form class="form-card" id="bookingForm">
             <h3>Request a Session</h3>
-            <p>Fill this in to open a pre-filled email to Alice.</p>
+            <p>Send a quick request directly to Alice — no email app needed.</p>
 
             <div class="form-row">
               <div class="form-group">
                 <label for="clientName">Your Name</label>
-                <input id="clientName" name="clientName" type="text" placeholder="e.g. Sarah" required />
+                <input id="clientName" name="name" type="text" placeholder="e.g. Sarah" required />
               </div>
 
               <div class="form-group">
                 <label for="clientGoal">Main Goal</label>
-                <select id="clientGoal" name="clientGoal">
+                <select id="clientGoal" name="goal">
                   <option value="Strength & Conditioning">Strength &amp; Conditioning</option>
                   <option value="Fat Loss / Body Recomposition">Fat Loss / Body Recomposition</option>
                   <option value="Gym Confidence & Technique">Gym Confidence &amp; Technique</option>
@@ -1567,20 +1567,25 @@
               </div>
             </div>
 
-            <div class="form-group">
-              <label for="clientMessage">Preferred Days / Times or Message</label>
-              <textarea id="clientMessage" name="clientMessage" rows="2" placeholder="e.g. Weekday mornings around 7am, looking for 2 sessions a week."></textarea>
-            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="clientEmail">Email <span style="font-weight:400; color:var(--muted);">(optional)</span></label>
+                <input id="clientEmail" name="email" type="email" placeholder="e.g. sarah@email.com" />
+              </div>
 
-            <button type="submit" class="btn btn-primary form-submit">Send Session Request</button>
-            <p class="form-note">Opens your email app with your message ready to send to bazanova.lesya@gmail.com.</p>
-            <div id="formResult" class="form-result" aria-live="polite">
-              <div><strong>Email app didn't open automatically?</strong> Use one of the options below:</div>
-              <div class="form-result-actions">
-                <a id="directMailLink" class="btn-sm" href="mailto:bazanova.lesya@gmail.com" target="_top">Open Email App</a>
-                <button type="button" id="copyMsgBtn" class="btn-sm">Copy Message</button>
+              <div class="form-group">
+                <label for="clientPhone">Phone <span style="font-weight:400; color:var(--muted);">(optional)</span></label>
+                <input id="clientPhone" name="phone" type="tel" placeholder="e.g. 021 123 4567" />
               </div>
             </div>
+
+            <div class="form-group">
+              <label for="clientMessage">Preferred Days / Times or Message</label>
+              <textarea id="clientMessage" name="message" rows="2" placeholder="e.g. Weekday mornings around 7am, looking for 2 sessions a week."></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn btn-primary form-submit">Send Session Request</button>
+            <div id="formResult" class="form-result" aria-live="polite"></div>
           </form>
         </div>
       </div>
@@ -1595,54 +1600,63 @@
 
   <script>
     (function () {
-      var latestPlainText = '';
       var form = document.getElementById('bookingForm');
+      var submitBtn = document.getElementById('submitBtn');
       var resultBox = document.getElementById('formResult');
-      var directMailLink = document.getElementById('directMailLink');
-      var copyBtn = document.getElementById('copyMsgBtn');
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var name = document.getElementById('clientName').value.trim();
         var goal = document.getElementById('clientGoal').value;
+        var email = document.getElementById('clientEmail').value.trim();
+        var phone = document.getElementById('clientPhone').value.trim();
         var msg = document.getElementById('clientMessage').value.trim();
 
-        var subjectText = 'Personal Training Session Request — ' + name;
-        var bodyLines = [
-          'Hi Alice,',
-          '',
-          'I would like to book a personal training session.',
-          'Name: ' + name,
-          'Main Goal: ' + goal
-        ];
-        if (msg) {
-          bodyLines.push('Notes / Preferred Times: ' + msg);
-        }
-        bodyLines.push('', 'Thanks!');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+        resultBox.classList.remove('show');
 
-        var bodyText = bodyLines.join('\n');
-        latestPlainText = 'To: bazanova.lesya@gmail.com\nSubject: ' + subjectText + '\n\n' + bodyText;
-
-        var mailtoUrl = 'mailto:bazanova.lesya@gmail.com?subject=' + encodeURIComponent(subjectText) + '&body=' + encodeURIComponent(bodyText);
-        directMailLink.setAttribute('href', mailtoUrl);
-        resultBox.classList.add('show');
-
-        var link = document.createElement('a');
-        link.href = mailtoUrl;
-        link.target = '_top';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-      });
-
-      copyBtn.addEventListener('click', function () {
-        if (!latestPlainText) return;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(latestPlainText).then(function () {
-            copyBtn.textContent = 'Copied!';
-            setTimeout(function () { copyBtn.textContent = 'Copy Message'; }, 2000);
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            access_key: '930c9631-2b1a-41bb-918e-8df6381f7ead',
+            subject: 'New PT Session Request — ' + name,
+            from_name: name,
+            name: name,
+            email: email || 'Not provided',
+            phone: phone || 'Not provided',
+            goal: goal,
+            message: msg || 'No additional message'
+          })
+        })
+          .then(function (res) { return res.json(); })
+          .then(function (data) {
+            if (data && data.success) {
+              resultBox.style.borderColor = '#16a34a';
+              resultBox.style.background = '#f0fdf4';
+              resultBox.style.color = '#14532d';
+              resultBox.innerHTML = '<strong>Request sent!</strong> Alice will get back to you soon.';
+              resultBox.classList.add('show');
+              form.reset();
+            } else {
+              throw new Error((data && data.message) || 'Submission failed');
+            }
+          })
+          .catch(function () {
+            resultBox.style.borderColor = '#d32032';
+            resultBox.style.background = '#fef2f2';
+            resultBox.style.color = '#7f1d1d';
+            resultBox.innerHTML = 'Could not send automatically. Please message Alice at <a href="mailto:bazanova.lesya@gmail.com" target="_top" style="text-decoration:underline; font-weight:600;">bazanova.lesya@gmail.com</a> or call <a href="tel:+642041006326" target="_top" style="text-decoration:underline; font-weight:600;">+64 204 100 6326</a>.';
+            resultBox.classList.add('show');
+          })
+          .finally(function () {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send Session Request';
           });
-        }
       });
 
       var catTabs = document.querySelectorAll('.pricing-main-tab');
