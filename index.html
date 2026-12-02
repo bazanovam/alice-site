@@ -4,10 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M85V8PJ2"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18603305673"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    gtag('config', 'AW-18603305673');
+    function gtag_report_conversion(url) {
+      var callback = function () {
+        if (typeof(url) != 'undefined') {
+          window.location = url;
+        }
+      };
+      gtag('event', 'conversion', {
+        'send_to': 'AW-18603305673/nL1vCKmtusMdEMnV36ZF',
+        'event_callback': callback
+      });
+      return false;
+    }
   </script>
   <meta name="google-site-verification" content="cCjNGzSYULqKg7gc7yEWz1q-7bduTNQadIUAhjeyeZo" />
   <title>Alice Bazanova | Personal Trainer</title>
@@ -1593,7 +1607,7 @@
 
         <div class="contact-grid">
           <div class="contact-cards">
-            <a class="contact-item" href="tel:+642041006326" target="_top">
+            <a class="contact-item" href="tel:+642041006326" target="_top" onclick="if(typeof gtag==='function'){gtag('event','conversion',{'send_to':'AW-18603305673/nL1vCKmtusMdEMnV36ZF'});}">
               <div class="contact-icon">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               </div>
@@ -1603,7 +1617,7 @@
               </div>
             </a>
 
-            <a class="contact-item" href="mailto:bazanova.lesya@gmail.com?subject=Personal%20Training%20Enquiry" target="_top">
+            <a class="contact-item" href="mailto:bazanova.lesya@gmail.com?subject=Personal%20Training%20Enquiry" target="_top" onclick="if(typeof gtag==='function'){gtag('event','conversion',{'send_to':'AW-18603305673/nL1vCKmtusMdEMnV36ZF'});}">
               <div class="contact-icon">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
               </div>
@@ -1733,6 +1747,9 @@ I'd like to book a trial session</textarea>
           .then(function (res) { return res.json(); })
           .then(function (data) {
             if (data && data.success) {
+              if (typeof gtag_report_conversion === 'function') {
+                gtag_report_conversion();
+              }
               resultBox.style.borderColor = '#16a34a';
               resultBox.style.background = '#f0fdf4';
               resultBox.style.color = '#14532d';
